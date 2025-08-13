@@ -1,0 +1,44 @@
+def register():
+    username = input("Enter new username: ")
+    password = input("Enter new password: ")
+
+    with open("users.txt", "a") as file:
+        file.write(f"{username},{password}\n")
+
+    print("Registered successfully!")
+
+
+def login():
+    username = input("Enter username: ")
+    password = input("Enter password: ")
+
+    with open("users.txt", "r") as file:
+        users = file.readlines()
+        for user in users:
+            saved_user, saved_pass = user.strip().split(",")
+            if username == saved_user and password == saved_pass:
+                print("Login successful!")
+                return
+    print("Invalid username or password.")
+
+
+
+def main():
+    while True:
+        print("\n1. Register")
+        print("2. Login")
+        print("3. Exit")
+        choice = input("Enter your choice: ")
+
+        if choice == '1':
+            register()
+        elif choice == '2':
+            login()
+        elif choice == '3':
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid option. Try again.")
+
+
+main()
